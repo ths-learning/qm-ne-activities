@@ -164,6 +164,92 @@ button {
   opacity: 0.8;
 }
 
+/* Academic Year Filter & Sort Bar inside Sticky Header */
+.year-bar {
+  background: rgba(243, 237, 227, 0.88);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.year-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.year-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.year-bar-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.year-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.year-pill {
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--ink-secondary);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.year-pill:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.year-pill.active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(143, 29, 33, 0.22);
+}
+
+.sort-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--gold);
+  background: var(--gold-soft);
+  color: #7a5514;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.sort-toggle-btn:hover {
+  background: #efe2c6;
+  border-color: #9e7322;
+}
+
+/* Offset anchor targets for taller sticky header */
+section[id] {
+  scroll-margin-top: 124px;
+}
+
 /* --------------------------------------------------------------------------
    Hero Banner
    -------------------------------------------------------------------------- */

@@ -4,13 +4,14 @@
  * ============================================================================
  * 【老師修改指南】
  * 如需日後修改文字或增刪內容，只需直接編輯本檔案內對應項目的文字，儲存後重新整理 index.html 即可生效：
- *   - title      ：活動名稱
- *   - date       ：活動日期
- *   - category   ：活動分類（用於篩選按鈕）
- *   - location   ：地點／對象（可自由增改）
- *   - intro      ：活動介紹（可按需要增刪段落）
- *   - photos     ：照片路徑清單（每項 2–6 張，對應 images/ 資料夾內的 .jpg 檔案）
- *   - reflections：學生反思與感想（僅「交流團」部分設有此欄，可增刪或微調文字）
+ *   - title       ：活動名稱
+ *   - date        ：活動日期（顯示文字）
+ *   - sortDate    ：排序用標準日期（YYYY-MM-DD，用於按年度及時間先後排序）
+ *   - academicYear：學年度（如「2026–2027年度」、「2025–2026年度」、「2024–2025年度」、「2023–2024年度」）
+ *   - category    ：活動分類（用於第二部分篩選按鈕）
+ *   - intro       ：活動介紹（可按需要增刪段落）
+ *   - photos      ：照片路徑清單（每項 2–6 張，對應 images/ 資料夾內的 .jpg 檔案）
+ *   - reflections ：學生反思與感想（僅「交流團」部分設有此欄，每位同學只出現一次）
  * ============================================================================
  */
 
@@ -23,11 +24,12 @@ window.NE_ACTIVITIES_DATA = {
     "本校致力透過多元化的全方位學習經歷，把國民教育與中華文化傳承融入日常校園生活與境內外實地考察。由內地姊妹學校交流、公民科實地考察，以至校本傳統節慶、非物質文化遺產工作坊、國家安全展覽廳參觀及專題講座，讓同學在親身體驗中擴闊視野、厚植家國情懷，培養正向價值觀與國民身份認同。",
 
   /* ==========================================================================
-   * 第一部分：內地交流及考察團（設活動照片、活動介紹、學生反思與感想）
+   * 第一部分：內地交流及考察團（共 10 項；設活動照片、活動介紹、學生反思與感想）
    * ========================================================================== */
   tours: [
     {
       id: "tour-zhaoqing-2026",
+      sortDate: "2026-11-12",
       date: "2026年11月12–13日",
       academicYear: "2026–2027年度",
       tag: "公民科內地考察",
@@ -48,7 +50,7 @@ window.NE_ACTIVITIES_DATA = {
           student: "5K 周君麟",
           topic: "保育與發展並行不悖",
           excerpt:
-            "七星岩喀斯特峰林與千年摩崖石刻令我最難忘，當地透過科學監測、修繕加固及規範遊覽路線，成功落實「合理利用、加強管理」；而在紫荊西堤文創街區，我亦體會到「保留特色＋創新營運」如何讓老城區煥發新生命。實地考察讓我跳出書本，親眼見證保育與發展並非零和遊戲，文化傳承與生態保護更是每位公民應有的責任。"
+            "七星岩喀斯特峰林與千年摩崖石刻令我最難忘，當地透過科學監測、修繕加固及規範遊覽路線，成功落實「合理利用、加強管理」；而在肇慶鼎湖中學的「粵港同心，西江潤情」交流與紫荊西堤文創街區參訪中，我既感受到內地高中生的熱情與傳統非遺活力，亦體會到「保留特色＋創新營運」如何讓老城區煥發新生命。實地考察讓我跳出書本，親眼見證保育與發展並非零和遊戲，文化傳承與生態保護更是每位公民應有的責任。"
         },
         {
           student: "5W 洪曉鋒",
@@ -66,10 +68,11 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "tour-xiamen-2026",
+      sortDate: "2026-03-30",
       date: "2026年3月30日",
       academicYear: "2025–2026年度",
       tag: "姊妹學校交流",
-      title: "廈門姊妹學校交流團",
+      title: "廈門姊妹學校交流團（2026）",
       location: "福建廈門、漳州 · 各級同學",
       intro:
         "本校師生遠赴福建展開三天兩夜的文化考察與姊妹學校交流之旅。同學先後踏足世界文化遺產漳州大地土樓群（二宜樓、南陽樓、東陽樓），驚嘆客家人聚族而居的建築智慧；隨後到訪姊妹學校福建省同安第一中學，參觀百年校史館、體驗傳統書法課，並進行熱血沸騰的籃球友誼賽，以球會友、增進情誼。此外，同學更獲安排參觀校友曹師兄在當地創辦的現代化廠房，近距離了解製造業流水線運作與企業家奮鬥歷程，並漫步鼓浪嶼、環島路及沙坡尾文創區，全方位領略閩南歷史底蘊與海濱城市活力。",
@@ -104,6 +107,7 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "tour-chengdu-2026",
+      sortDate: "2026-03-28",
       date: "2026年3月28日",
       academicYear: "2025–2026年度",
       tag: "語言及文化研習",
@@ -142,6 +146,7 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "tour-guangzhou-2025",
+      sortDate: "2025-11-06",
       date: "2025年11月6日",
       academicYear: "2025–2026年度",
       tag: "公民科內地考察",
@@ -179,7 +184,47 @@ window.NE_ACTIVITIES_DATA = {
       ]
     },
     {
+      id: "tour-xiamen-2025",
+      sortDate: "2025-06-28",
+      date: "2025年6月28日",
+      academicYear: "2024–2025年度",
+      tag: "姊妹學校交流",
+      title: "廈門姊妹學校交流團（2025）",
+      location: "福建廈門、漳州 · 各級同學",
+      intro:
+        "本校師生於試後前往福建廈門展開姊妹學校交流與閩南文化考察之旅。同學走進世界文化遺產華安大地土樓群二宜樓，感受客家人世代聚居的建築智慧；到訪姊妹學校福建省同安第一中學參與課堂體驗、書法交流及籃球友誼賽，增進兩地學子情誼；並走訪集美學村緬懷陳嘉庚先生傾資興學的愛國「誠毅」精神、參觀校友曹師兄工廠了解實業營運，以及漫步鼓浪嶼細味中西合璧的歷史人文風貌。",
+      photos: [
+        "images/tour-xiamen-2025/01.jpg",
+        "images/tour-xiamen-2025/02.jpg",
+        "images/tour-xiamen-2025/03.jpg",
+        "images/tour-xiamen-2025/04.jpg",
+        "images/tour-xiamen-2025/05.jpg",
+        "images/tour-xiamen-2025/06.jpg"
+      ],
+      reflections: [
+        {
+          student: "3K 符國逸",
+          topic: "行走於時光與智慧的課堂",
+          excerpt:
+            "在同安一中並肩交流拉近了兩校學子的距離；踏入雄渾的土樓仰望天圓地方構造，客家人「和貴」的祖訓令人起敬；而集美學村紅瓦飛簷的嘉庚建築，更讓陳嘉庚先生傾資興學的赤誠觸手可及，將兩校情誼與多元文化理解深植心田。"
+        },
+        {
+          student: "4W 林睿祈",
+          topic: "古蹟與青春、傳統與創新",
+          excerpt:
+            "在同安一中與當地同學進行籃球友誼賽，場上揮灑汗水、互道加油，充分體會「友誼第一，比賽第二」的精神。由百年二宜樓、中西合璧的集美學村，到聽曹師兄分享創業故事，讓我深深感受到廈門守護傳統又擁抱創新的活力。"
+        },
+        {
+          student: "3W 黃懿霖",
+          topic: "讓文化的種子在心田生根",
+          excerpt:
+            "從世界遺產土樓的家族凝聚力、鼓浪嶼的萬國建築，到集美學村體現「教育興國」理想的嘉庚風格建築，這趟旅程讓我深刻體悟學習不止於課堂內，親身體驗與感受所獲得的知識與啟發，遠比書本更為深刻難忘。"
+        }
+      ]
+    },
+    {
       id: "tour-suhang-2025",
+      sortDate: "2025-04-22",
       date: "2025年4月22日",
       academicYear: "2024–2025年度",
       tag: "江南文化考察",
@@ -218,6 +263,7 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "tour-zhuhai-2024",
+      sortDate: "2024-11-02",
       date: "2024年11月2日",
       academicYear: "2024–2025年度",
       tag: "公民科內地考察",
@@ -255,7 +301,47 @@ window.NE_ACTIVITIES_DATA = {
       ]
     },
     {
+      id: "tour-xiamen-2024",
+      sortDate: "2024-06-27",
+      date: "2024年6月27日",
+      academicYear: "2023–2024年度",
+      tag: "職涯探索及姊妹學校",
+      title: "廈門職涯探索及姊妹學校交流團（2024）",
+      location: "福建廈門、漳州 · 各級同學",
+      intro:
+        "本校師生前往廈門展開三天兩夜的職涯探索及文化考察之旅。行程涵蓋世界文化遺產華安大地土樓群與鼓浪嶼、夜觀集美學村，以及到訪姊妹學校福建省同安第一中學進行書法學習與籃球交流。是次行程更特別結合職涯探索元素，在校友曹師兄熱心安排下，同學不但深入參觀其現代化製造廠房、聆聽創業奮鬥心得，更有幸進入 HAECO 廈門太古飛機工程有限公司，近距離觀摩大型客機維修與改裝工程，大大拓闊生涯規劃視野。",
+      photos: [
+        "images/tour-xiamen-2024/01.jpg",
+        "images/tour-xiamen-2024/02.jpg",
+        "images/tour-xiamen-2024/03.jpg",
+        "images/tour-xiamen-2024/04.jpg",
+        "images/tour-xiamen-2024/05.jpg",
+        "images/tour-xiamen-2024/06.jpg"
+      ],
+      reflections: [
+        {
+          student: "5W 呂悠",
+          topic: "土樓智慧、校友情懷與航空工藝",
+          excerpt:
+            "參觀二宜樓讓我深切體會客家傳統建築的陰陽調和與聚族智慧；曹師兄畢業四十餘年仍心繫母校、提攜師弟妹的情懷令我深受感動。最後走進 HAECO 太古飛機工程公司，親眼見識航空維修的嚴謹與專業，更有助我反思個人長處與職涯目標。"
+        },
+        {
+          student: "5K 刁文海",
+          topic: "從閩南古蹟到現代航空產業",
+          excerpt:
+            "三天行程貫穿客家土樓、同安一中校園交流、校友現代化廠房、鼓浪嶼人文風貌及廈門太古飛機工程公司，讓我從歷史文化、教育發展到高新航空維修產業全方位認識廈門，對國家經濟發展與個人未來出路都有莫大啟發。"
+        },
+        {
+          student: "5P 張梓鏗",
+          topic: "打好基礎，裝備自己",
+          excerpt:
+            "在華安土樓看見古人巧用傳聲洞與厚實基石的智慧，讓我明白萬丈高樓從地起；聆聽曹師兄白手興家的故事及對提升 IQ 與 EQ 的寄語後，我更決心腳踏實地裝備自己，期望將來也能成為回饋母校與社會的校友。"
+        }
+      ]
+    },
+    {
       id: "tour-xian-2024",
+      sortDate: "2024-04-02",
       date: "2024年4月2日",
       academicYear: "2023–2024年度",
       tag: "中史及國情探知",
@@ -291,16 +377,52 @@ window.NE_ACTIVITIES_DATA = {
             "此行最難忘的是秦始皇陵博物館巧奪天工的雕刻工藝，以及在華清宮兵諫亭與西安事變紀念館透過實地遺跡、歷史照片與導賞解說，深入理解抗日戰爭前夕的關鍵歷史轉折，讓課堂上抽象的歷史文字變得生動鮮活。"
         }
       ]
+    },
+    {
+      id: "tour-csd-jan-2024",
+      sortDate: "2024-01-25",
+      date: "2024年1月25日",
+      academicYear: "2023–2024年度",
+      tag: "公民科內地考察",
+      title: "中五級南沙及前海經濟發展與文化保育內地考察團",
+      location: "廣東廣州南沙、深圳前海 · 中五級同學",
+      intro:
+        "本校中五級同學參加公民與社會發展科內地考察，深入走訪深圳前海國際會議中心、前海深港青年夢工場、廣州南沙明珠灣開發展覽中心與南沙天后宮，並參訪廣州市藝術中學、粵劇藝術博物館及永慶坊。行程緊扣粵港澳大灣區經濟協作與嶺南文化保育兩大主題，讓同學實地了解香港青年北上創業的政策支援與深港互補優勢，同時親睹永慶坊「微改造」與博物館活化傳統藝術的成果，思考經濟發展與文化傳承的相輔相成。",
+      photos: [
+        "images/tour-csd-jan-2024/01.jpg",
+        "images/tour-csd-jan-2024/02.jpg",
+        "images/tour-csd-jan-2024/03.jpg",
+        "images/tour-csd-jan-2024/04.jpg",
+        "images/tour-csd-jan-2024/05.jpg",
+        "images/tour-csd-jan-2024/06.jpg"
+      ],
+      reflections: [
+        {
+          student: "5T 林穎儀",
+          topic: "深港互補與文化保育共贏",
+          excerpt:
+            "前海深港青年夢工場的租金減免與支援政策為香港青年創業提供廣闊舞台，而南沙天后宮與永慶坊則透過文旅結合讓傳統文化得以永續維護。此行讓我明白深港合作能優勢互補，亦應建立在互相尊重與多作交流的基礎上。"
+        },
+        {
+          student: "5W 鄭裕騫",
+          topic: "見證前海活力與永慶坊微改造",
+          excerpt:
+            "走訪前海與南沙讓我親眼見證大灣區高速發展與對港青創業的一條龍支援；而在粵劇藝術博物館與永慶坊，我看到「微改造」如何在保留騎樓雕花記憶的同時注入現代文創活力，體會到國家經濟實力提升對文物保育與文化傳承的龐大推動力。"
+        }
+      ]
     }
   ],
 
   /* ==========================================================================
-   * 第二部分：校本活動、工作坊、參觀及專題講座（設活動照片、活動介紹）
+   * 第二部分：校本活動、工作坊、參觀及專題講座（共 31 項；設活動照片、活動介紹）
    * ========================================================================== */
   activities: [
+    /* ---------- 2026–2027年度 ---------- */
     {
       id: "act-martial-arts-2026",
+      sortDate: "2026-11-16",
       date: "2026年11月16日",
+      academicYear: "2026–2027年度",
       category: "專題講座與分享",
       title: "中國武術分享講座",
       intro:
@@ -316,7 +438,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-cyber-law-2026",
+      sortDate: "2026-10-08",
       date: "2026年10月8日",
+      academicYear: "2026–2027年度",
       category: "國安、守法與歷史",
       title: "週會講座——網絡審判與守法意識",
       intro:
@@ -329,7 +453,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-lion-dance-2026",
+      sortDate: "2026-09-29",
       date: "2026年9月29日",
+      academicYear: "2026–2027年度",
       category: "中華文化與節慶",
       title: "中華文化週會——醒獅藝術欣賞與體驗",
       intro:
@@ -345,7 +471,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-ns-gallery-sep-2026",
+      sortDate: "2026-09-24",
       date: "2026年9月24日",
+      academicYear: "2026–2027年度",
       category: "國安、守法與歷史",
       title: "參觀國家安全展覽廳（2026–2027年度）",
       intro:
@@ -358,7 +486,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-midautumn-2026",
+      sortDate: "2026-09-24",
       date: "2026年9月24日",
+      academicYear: "2026–2027年度",
       category: "中華文化與節慶",
       title: "2026 家好月圓慶中秋",
       intro:
@@ -372,9 +502,13 @@ window.NE_ACTIVITIES_DATA = {
         "images/act-midautumn-2026/06.jpg"
       ]
     },
+
+    /* ---------- 2025–2026年度 ---------- */
     {
       id: "act-ns-gallery-jul-2026",
+      sortDate: "2026-07-09",
       date: "2026年7月9日",
+      academicYear: "2025–2026年度",
       category: "國安、守法與歷史",
       title: "參觀國家安全展覽廳（試後活動）",
       intro:
@@ -389,9 +523,11 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-ich-workshop-2026",
+      sortDate: "2026-04-24",
       date: "2026年4月24日",
+      academicYear: "2025–2026年度",
       category: "工作坊與體驗",
-      title: "全方位學習日——非物質文化遺產工作坊",
+      title: "全方位學習日——非物質文化遺產工作坊（2026）",
       intro:
         "配合全方位學習日，本校舉辦多項非物質文化遺產體驗工作坊，包括傳統麵塑（捏麵人）及紙藝手工製作等。在導師細心指導下，同學全情投入揉捏塑形、巧手剪貼，創作出栩栩如生的傳統人物造型與吉祥飾品，透過雙手觸摸民間工藝溫度，培養欣賞與傳承非遺文化的自覺。",
       photos: [
@@ -405,7 +541,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-chinese-music-2025",
+      sortDate: "2026-04-20",
       date: "2026年4月20日",
+      academicYear: "2025–2026年度",
       category: "專題講座與分享",
       title: "週會——到校中樂推廣音樂會",
       intro:
@@ -421,7 +559,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-life-death-2026",
+      sortDate: "2026-04-18",
       date: "2026年4月18日",
+      academicYear: "2025–2026年度",
       category: "工作坊與體驗",
       title: "宗教科「吾生．悟死」生死探索之旅",
       intro:
@@ -436,7 +576,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-wedding-2026",
+      sortDate: "2026-03-13",
       date: "2026年3月13日",
+      academicYear: "2025–2026年度",
       category: "中華文化與節慶",
       title: "學術週週會——中國傳統婚禮文化",
       intro:
@@ -452,9 +594,11 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-cny-hanfu-2026",
+      sortDate: "2026-02-13",
       date: "2026年2月13日",
+      academicYear: "2025–2026年度",
       category: "中華文化與節慶",
-      title: "年宵義賣及華服日",
+      title: "2026 年宵義賣及華服日",
       intro:
         "歲晚迎春之際，本校舉辦「年宵義賣及華服日」，鼓勵師生身穿典雅華服及傳統賀年服飾回校，展現中華服飾之美。校園內同時設有多個由同學策劃的年宵義賣攤位，售賣手寫揮春、賀年文創及特色小食，既弘揚傳統農曆新年習俗，亦將籌得善款回饋社會，實踐關愛共融。",
       photos: [
@@ -468,7 +612,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-masterchef-2026",
+      sortDate: "2026-02-09",
       date: "2026年2月9日",
+      academicYear: "2025–2026年度",
       category: "中華文化與節慶",
       title: "學生會 QM 廚神大賽——弘揚孝道",
       intro:
@@ -484,7 +630,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-narcissus-2026",
+      sortDate: "2026-01-23",
       date: "2026年1月23日",
+      academicYear: "2025–2026年度",
       category: "工作坊與體驗",
       title: "家教會賀年水仙雕刻工作坊",
       intro:
@@ -499,7 +647,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-tour-sharing-2025",
+      sortDate: "2025-10-09",
       date: "2025年10月9日",
+      academicYear: "2025–2026年度",
       category: "專題講座與分享",
       title: "內地交流團學習成果分享會",
       intro:
@@ -515,7 +665,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-midautumn-2025",
+      sortDate: "2025-10-06",
       date: "2025年10月6日",
+      academicYear: "2025–2026年度",
       category: "中華文化與節慶",
       title: "2025 家好月圓慶中秋",
       intro:
@@ -531,7 +683,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-parade-80th-2025",
+      sortDate: "2025-09-03",
       date: "2025年9月3日",
+      academicYear: "2025–2026年度",
       category: "國安、守法與歷史",
       title: "觀看「紀念中國人民抗日戰爭暨世界反法西斯戰爭勝利80周年大會」閱兵儀式",
       intro:
@@ -547,7 +701,9 @@ window.NE_ACTIVITIES_DATA = {
     },
     {
       id: "act-flag-training-2025",
+      sortDate: "2025-08-28",
       date: "2025年8月28–29日",
+      academicYear: "2025–2026年度",
       category: "國安、守法與歷史",
       title: "香港青少年軍總會升旗訓練——訓練國情推廣大使",
       intro:
@@ -558,6 +714,259 @@ window.NE_ACTIVITIES_DATA = {
         "images/act-flag-training-2025/03.jpg",
         "images/act-flag-training-2025/04.jpg",
         "images/act-flag-training-2025/05.jpg"
+      ]
+    },
+
+    /* ---------- 2024–2025年度 ---------- */
+    {
+      id: "act-shaolin-2025",
+      sortDate: "2025-06-30",
+      date: "2025年6月30日",
+      academicYear: "2024–2025年度",
+      category: "專題講座與分享",
+      title: "中華文化講座：少林十八般武藝",
+      intro:
+        "本校於試後活動期間舉辦「少林十八般武藝」中華文化專題講座，邀請專業武術導師闡述少林武術的歷史傳承、兵器文化與「禪武合一」精神。導師現場演練剛猛矯健的拳腳及傳統兵器套路，並指導同學體驗基本招式，讓全場師生在喝采聲中領略中華武學的博大精深。",
+      photos: [
+        "images/act-shaolin-2025/01.jpg",
+        "images/act-shaolin-2025/02.jpg",
+        "images/act-shaolin-2025/03.jpg",
+        "images/act-shaolin-2025/04.jpg",
+        "images/act-shaolin-2025/05.jpg",
+        "images/act-shaolin-2025/06.jpg"
+      ]
+    },
+    {
+      id: "act-ich-workshop-2025",
+      sortDate: "2025-06-30",
+      date: "2025年6月30日",
+      academicYear: "2024–2025年度",
+      category: "工作坊與體驗",
+      title: "非物質文化體驗工作坊（2025）",
+      intro:
+        "為讓同學親身接觸中華民間手工藝精粹，本校於試後活動舉辦非物質文化體驗工作坊。同學在工藝師傅指導下動手嘗試傳統手作技藝，由構思紋樣到細心雕琢成品，過程中既體會工匠一絲不苟的專注態度，亦深化對保育非物質文化遺產的認同與興趣。",
+      photos: [
+        "images/act-ich-workshop-2025/01.jpg",
+        "images/act-ich-workshop-2025/02.jpg",
+        "images/act-ich-workshop-2025/03.jpg",
+        "images/act-ich-workshop-2025/04.jpg",
+        "images/act-ich-workshop-2025/05.jpg",
+        "images/act-ich-workshop-2025/06.jpg"
+      ]
+    },
+    {
+      id: "act-tangram-2025",
+      sortDate: "2025-03-17",
+      date: "2025年3月17日",
+      academicYear: "2024–2025年度",
+      category: "工作坊與體驗",
+      title: "數學科學術週活動——中國傳統七巧板攤位",
+      intro:
+        "數學科於學術週舉辦「七巧板」互動攤位活動，將中國古代益智玩具與現代幾何思維巧妙結合。同學踴躍挑戰以七塊巧板拼出各式動物、器物與文字圖案，在緊張有趣的限時解謎中激發空間想像力與邏輯推理能力，同時欣賞古人寓學於樂的數學智慧。",
+      photos: [
+        "images/act-tangram-2025/01.jpg",
+        "images/act-tangram-2025/02.jpg",
+        "images/act-tangram-2025/03.jpg",
+        "images/act-tangram-2025/04.jpg",
+        "images/act-tangram-2025/05.jpg",
+        "images/act-tangram-2025/06.jpg"
+      ]
+    },
+    {
+      id: "act-cny-hanfu-2025",
+      sortDate: "2025-01-24",
+      date: "2025年1月24日",
+      academicYear: "2024–2025年度",
+      category: "中華文化與節慶",
+      title: "2025 年宵義賣及華服日",
+      intro:
+        "迎春接福之際，本校舉行「2025 年宵義賣及華服日」。師生紛紛換上漢服、長衫及賀年華服回校共慶新歲，校園瞬間化作喜氣洋洋的年宵市集。同學用心經營各類賀年文創及小食義賣攤位，在傳承中華衣冠禮儀與農曆年俗之餘，齊心行善籌款，為社區送上新春暖意。",
+      photos: [
+        "images/act-cny-hanfu-2025/01.jpg",
+        "images/act-cny-hanfu-2025/02.jpg",
+        "images/act-cny-hanfu-2025/03.jpg",
+        "images/act-cny-hanfu-2025/04.jpg",
+        "images/act-cny-hanfu-2025/05.jpg",
+        "images/act-cny-hanfu-2025/06.jpg"
+      ]
+    },
+    {
+      id: "act-midautumn-2024",
+      sortDate: "2024-09-17",
+      date: "2024年9月17日",
+      academicYear: "2024–2025年度",
+      category: "中華文化與節慶",
+      title: "2024 慕德家好月圓慶中秋",
+      intro:
+        "「但願人長久，千里共嬋娟。」本校於2024年中秋佳節舉辦「慕德家好月圓慶中秋」校園同樂活動，設有燈謎競猜、花燈展示及多元節慶互動攤位。師生聚首校園共賞佳節雅韻，在溫馨歡樂的氣氛中認識中秋傳統習俗，培養對中華文化與校園群體的歸屬感。",
+      photos: [
+        "images/act-midautumn-2024/01.jpg",
+        "images/act-midautumn-2024/02.jpg",
+        "images/act-midautumn-2024/03.jpg",
+        "images/act-midautumn-2024/04.jpg",
+        "images/act-midautumn-2024/05.jpg",
+        "images/act-midautumn-2024/06.jpg"
+      ]
+    },
+
+    /* ---------- 2023–2024年度 ---------- */
+    {
+      id: "act-cantonese-opera-2024",
+      sortDate: "2024-06-27",
+      date: "2024年6月27日",
+      academicYear: "2023–2024年度",
+      category: "專題講座與分享",
+      title: "大鑼大鼓粵劇進校園",
+      intro:
+        "粵劇乃聯合國人類非物質文化遺產瑰寶。本校特別舉辦「大鑼大鼓粵劇進校園」導賞演出，邀請專業粵劇演員及鑼鼓樂師到校示範「唱、做、唸、打」四功與生旦淨丑行當特色，並讓同學近距離欣賞華麗戲服與體驗基本身段及敲擊樂，加深新一代對嶺南戲曲藝術的欣賞與傳承意識。",
+      photos: [
+        "images/act-cantonese-opera-2024/01.jpg",
+        "images/act-cantonese-opera-2024/02.jpg",
+        "images/act-cantonese-opera-2024/03.jpg",
+        "images/act-cantonese-opera-2024/04.jpg",
+        "images/act-cantonese-opera-2024/05.jpg",
+        "images/act-cantonese-opera-2024/06.jpg"
+      ]
+    },
+    {
+      id: "act-face-changing-2024",
+      sortDate: "2024-05-14",
+      date: "2024年5月14日",
+      academicYear: "2023–2024年度",
+      category: "專題講座與分享",
+      title: "川劇變臉藝術表演",
+      intro:
+        "配合校園中華文化推廣活動，本校邀請專業川劇藝術家到校呈獻精彩的「川劇變臉」表演。表演者舉手投足間瞬息變換多款色彩斑斕的傳統臉譜，更走入觀眾席與師生近距離互動，贏得全場驚嘆與雷動掌聲，讓同學親眼見證國家級非物質文化遺產的獨特魅力。",
+      photos: [
+        "images/act-face-changing-2024/01.jpg",
+        "images/act-face-changing-2024/02.jpg",
+        "images/act-face-changing-2024/03.jpg",
+        "images/act-face-changing-2024/04.jpg",
+        "images/act-face-changing-2024/05.jpg",
+        "images/act-face-changing-2024/06.jpg"
+      ]
+    },
+    {
+      id: "act-chinese-week-2024",
+      sortDate: "2024-05-14",
+      date: "2024年5月14日",
+      academicYear: "2023–2024年度",
+      category: "工作坊與體驗",
+      title: "中國語文學科週（茶道文化、傳統手作）",
+      intro:
+        "中國語文科舉辦豐富多彩的學科週活動，把語文學習延伸至生活美學之中。現場設有中華茶道文化體驗及傳統手作攤位，同學細心學習溫壺泡茶、品茗奉茶禮儀，並親手製作古風工藝飾品，在茶香墨韻間體味中華文人雅士「和、敬、清、寂」的精神氣度。",
+      photos: [
+        "images/act-chinese-week-2024/01.jpg",
+        "images/act-chinese-week-2024/02.jpg",
+        "images/act-chinese-week-2024/03.jpg",
+        "images/act-chinese-week-2024/04.jpg",
+        "images/act-chinese-week-2024/05.jpg",
+        "images/act-chinese-week-2024/06.jpg"
+      ]
+    },
+    {
+      id: "act-chinese-chess-2024",
+      sortDate: "2024-04-18",
+      date: "2024年4月18日",
+      academicYear: "2023–2024年度",
+      category: "中華文化與節慶",
+      title: "校園中國象棋比賽",
+      intro:
+        "楚河漢界，以棋會友。本校舉辦校園中國象棋比賽，吸引各級棋藝愛好者踴躍參與。賽場上同學凝神對弈、運籌帷幄，在方寸棋盤間切磋謀略、鍛鍊專注與冷靜思維，同時實踐「觀棋不語真君子」的傳統棋德與君子風度。",
+      photos: [
+        "images/act-chinese-chess-2024/01.jpg",
+        "images/act-chinese-chess-2024/02.jpg",
+        "images/act-chinese-chess-2024/03.jpg",
+        "images/act-chinese-chess-2024/04.jpg",
+        "images/act-chinese-chess-2024/05.jpg",
+        "images/act-chinese-chess-2024/06.jpg"
+      ]
+    },
+    {
+      id: "act-cny-hanfu-2024",
+      sortDate: "2024-02-07",
+      date: "2024年2月7日",
+      academicYear: "2023–2024年度",
+      category: "中華文化與節慶",
+      title: "2024 華服便服日及年宵義賣",
+      intro:
+        "農曆新年前夕，本校舉辦「華服便服日及年宵義賣」，全校師生穿上典雅華服及應節服飾共迎新歲，校園內張燈結綵、歡笑不斷。各班與學會悉心籌辦年宵義賣攤位，讓同學在體驗傳統歲晚市集文化與團隊協作之餘，匯聚愛心支持慈善公益。",
+      photos: [
+        "images/act-cny-hanfu-2024/01.jpg",
+        "images/act-cny-hanfu-2024/02.jpg",
+        "images/act-cny-hanfu-2024/03.jpg",
+        "images/act-cny-hanfu-2024/04.jpg",
+        "images/act-cny-hanfu-2024/05.jpg"
+      ]
+    },
+    {
+      id: "act-fai-chun-2024",
+      sortDate: "2024-02-05",
+      date: "2024年2月5日",
+      academicYear: "2023–2024年度",
+      category: "工作坊與體驗",
+      title: "藝文社新春寫揮春活動",
+      intro:
+        "墨香迎新歲！本校藝文社於歲晚舉辦寫揮春活動，由師生齊齊提筆揮毫，在紅紙上書寫「學業進步」、「萬事勝意」、「龍馬精神」等吉祥賀詞。活動讓同學親身感受中國書法藝術的筆墨韻味，並將滿載祝福的手寫揮春帶回家中，傳承農曆新年雅致習俗。",
+      photos: [
+        "images/act-fai-chun-2024/01.jpg",
+        "images/act-fai-chun-2024/02.jpg",
+        "images/act-fai-chun-2024/03.jpg",
+        "images/act-fai-chun-2024/04.jpg",
+        "images/act-fai-chun-2024/05.jpg"
+      ]
+    },
+    {
+      id: "act-ns-assembly-2023",
+      sortDate: "2023-11-16",
+      date: "2023年11月16日",
+      academicYear: "2023–2024年度",
+      category: "國安、守法與歷史",
+      title: "週會專題講座——國家安全教育",
+      intro:
+        "本校於全校週會舉辦國家安全專題講座，透過生活化案例與淺白解說，向同學介紹《憲法》、《基本法》與維護國家安全法律的關係，以及涵蓋國土、經濟、文化、網絡及生態等範疇的「總體國家安全觀」，協助同學建立守法意識與維護國家安全的公民責任感。",
+      photos: [
+        "images/act-ns-assembly-2023/01.jpg",
+        "images/act-ns-assembly-2023/02.jpg",
+        "images/act-ns-assembly-2023/03.jpg",
+        "images/act-ns-assembly-2023/04.jpg",
+        "images/act-ns-assembly-2023/05.jpg"
+      ]
+    },
+    {
+      id: "act-midautumn-2023",
+      sortDate: "2023-09-28",
+      date: "2023年9月28日",
+      academicYear: "2023–2024年度",
+      category: "中華文化與節慶",
+      title: "2023 家好月圓慶中秋",
+      intro:
+        "本校於2023年中秋佳節舉辦「家好月圓慶中秋」校園文化活動，透過趣味猜燈謎、手作花燈及傳統遊戲攤位，讓師生在濃厚的節慶氛圍中體驗中秋團圓文化、欣賞古典詩詞意境，留下溫馨愉快的校園回憶。",
+      photos: [
+        "images/act-midautumn-2023/01.jpg",
+        "images/act-midautumn-2023/02.jpg",
+        "images/act-midautumn-2023/03.jpg",
+        "images/act-midautumn-2023/04.jpg",
+        "images/act-midautumn-2023/05.jpg",
+        "images/act-midautumn-2023/06.jpg"
+      ]
+    },
+    {
+      id: "act-918-2023",
+      sortDate: "2023-09-22",
+      date: "2023年9月22日",
+      academicYear: "2023–2024年度",
+      category: "國安、守法與歷史",
+      title: "「九一八事變」教育活動——無情的戰爭展板及午間問答",
+      intro:
+        "為讓同學銘記近代歷史、珍愛來之不易的和平，本校於九一八事變紀念期間舉辦「無情的戰爭」專題展覽及午間問答活動。同學駐足細閱珍貴歷史圖文展板，並踴躍參與午間歷史知識問答，從中認識抗日戰爭的歷史背景與先民保家衛國的堅毅精神，做到以史為鑑、自強不息。",
+      photos: [
+        "images/act-918-2023/01.jpg",
+        "images/act-918-2023/02.jpg",
+        "images/act-918-2023/03.jpg",
+        "images/act-918-2023/04.jpg",
+        "images/act-918-2023/05.jpg",
+        "images/act-918-2023/06.jpg"
       ]
     }
   ]

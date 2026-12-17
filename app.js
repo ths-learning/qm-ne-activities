@@ -1,23 +1,33 @@
 /**
  * 港澳信義會慕德中學 — 國民教育全方位學習活動網頁互動腳本 (app.js)
+ * 支援：導覽列按學年度篩選、時間先後排序（由新至舊／由舊至新）、活動分類篩選、關鍵字搜尋、全螢幕相冊燈箱
  */
 (function () {
   const data = window.NE_ACTIVITIES_DATA;
   if (!data) return;
 
-  // --- Populate Hero & Counts ---
+  // --- Populate Hero & Static Overall Totals ---
   document.getElementById("hero-school-name").textContent = data.schoolName;
   document.getElementById("hero-school-en").textContent = data.schoolNameEn;
   document.getElementById("hero-title").textContent = data.pageTitle;
   document.getElementById("hero-eyebrow").textContent = data.heroSubtitle;
   document.getElementById("hero-desc").textContent = data.heroIntro;
 
-  const totalCount = data.tours.length + data.activities.length;
-  document.getElementById("stat-total").textContent = totalCount;
+  const totalAll = data.tours.length + data.activities.length;
+  document.getElementById("stat-total").textContent = totalAll;
   document.getElementById("stat-tours").textContent = data.tours.length;
   document.getElementById("stat-activities").textContent = data.activities.length;
-  document.getElementById("nav-tours-count").textContent = `(${data.tours.length})`;
-  document.getElementById("nav-activities-count").textContent = `(${data.activities.length})`;
+
+  // --- Global Filter & Sort State ---
+  const allItems = [...data.tours, ...data.activities];
+  const yearsDesc = Array.from(new Set(allItems.map((item) => item.academicYear)))
+    .filter(Boolean)
+    .sort((a, b) => b.localeCompare(a));
+
+  let activeYear = "全部年度";
+  let sortOrder = "desc"; // "desc" = 由新至舊, "asc" = 由舊至新
+  let activeCategory = "全部";
+  let searchQuery = "";
 
   // --- Lightbox State ---
   const lightbox = document.getElementById("lightbox");
@@ -70,90 +80,147 @@
     if (e.key === "ArrowRight") stepLightbox(1);
   });
 
+  // --- Helper: Sort by sortDate ---
+  function sortByDate(list) {
+    return [...list].sort((a, b) => {
+      const da = a.sortDate || "0000-00-00";
+      const db = b.sortDate || "0000-00-00";
+      return sortOrder === "desc" ? db.localeCompare(da) : da.localeCompare(db);
+    });
+  }
+
+  // --- Render Year Navigation Bar ---
+  const yearPillsEl = document.getElementById("year-pills");
+  const sortToggleBtn = document.getElementById("sort-toggle-btn");
+  const sortToggleLabel = document.getElementById("sort-toggle-label");
+
+  function renderYearBar() {
+    const orderedYears = sortOrder === "desc" ? yearsDesc : [...yearsDesc].reverse();
+    const yearOptions = ["全部年度", ...orderedYears];
+    yearPillsEl.innerHTML = "";
+
+    yearOptions.forEach((yr) => {
+      const count =
+        yr === "全部年度"
+          ? allItems.length
+          : allItems.filter((item) => item.academicYear === yr).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `year-pill ${yr === activeYear ? "active" : ""}`;
+      btn.textContent = `${yr} (${count})`;
+      btn.addEventListener("click", () => {
+        activeYear = yr;
+        renderAll();
+      });
+      yearPillsEl.appendChild(btn);
+    });
+
+    sortToggleLabel.textContent =
+      sortOrder === "desc" ? "排序：由新至舊 ↓" : "排序：由舊至新 ↑";
+  }
+
+  sortToggleBtn.addEventListener("click", () => {
+    sortOrder = sortOrder === "desc" ? "asc" : "desc";
+    renderAll();
+  });
+
   // --- Render Part 1: Exchange & Study Tours ---
   const toursContainer = document.getElementById("tours-list");
 
-  data.tours.forEach((tour) => {
-    const card = document.createElement("article");
-    card.className = "tour-card";
-    card.id = tour.id;
+  function renderTours() {
+    const filteredTours = sortByDate(
+      data.tours.filter((t) => activeYear === "全部年度" || t.academicYear === activeYear)
+    );
 
-    let currentIdx = 0;
+    document.getElementById("nav-tours-count").textContent = `(${filteredTours.length})`;
+    toursContainer.innerHTML = "";
 
-    const thumbsHtml = tour.photos
-      .map(
-        (src, idx) => `
-          <button type="button" class="thumb-btn ${idx === 0 ? "active" : ""}" data-idx="${idx}" aria-label="檢視第 ${idx + 1} 張照片">
-            <img src="${src}" alt="${tour.title} 縮圖 ${idx + 1}" loading="lazy" />
-          </button>
-        `
-      )
-      .join("");
+    if (!filteredTours.length) {
+      toursContainer.innerHTML = `<div class="empty-state">「${activeYear}」暫無內地交流及考察團記錄。</div>`;
+      return;
+    }
 
-    const reflectionsHtml = (tour.reflections || [])
-      .map(
-        (r) => `
-          <div class="reflection-card">
-            <div>
-              <h4 class="reflection-topic">「${r.topic}」</h4>
-              <p class="reflection-text">${r.excerpt}</p>
+    filteredTours.forEach((tour) => {
+      const card = document.createElement("article");
+      card.className = "tour-card";
+      card.id = tour.id;
+
+      let currentIdx = 0;
+
+      const thumbsHtml = tour.photos
+        .map(
+          (src, idx) => `
+            <button type="button" class="thumb-btn ${idx === 0 ? "active" : ""}" data-idx="${idx}" aria-label="檢視第 ${idx + 1} 張照片">
+              <img src="${src}" alt="${tour.title} 縮圖 ${idx + 1}" loading="lazy" />
+            </button>
+          `
+        )
+        .join("");
+
+      const reflectionsHtml = (tour.reflections || [])
+        .map(
+          (r) => `
+            <div class="reflection-card">
+              <div>
+                <h4 class="reflection-topic">「${r.topic}」</h4>
+                <p class="reflection-text">${r.excerpt}</p>
+              </div>
+              <div class="reflection-author">—— ${r.student}</div>
             </div>
-            <div class="reflection-author">—— ${r.student}</div>
-          </div>
-        `
-      )
-      .join("");
+          `
+        )
+        .join("");
 
-    card.innerHTML = `
-      <div class="tour-top">
-        <div class="tour-gallery">
-          <div class="tour-main-photo-wrap" title="點擊放大瀏覽相冊">
-            <img class="tour-main-photo" src="${tour.photos[0]}" alt="${tour.title} 活動照片" loading="lazy" />
-            <span class="photo-zoom-hint">點擊放大 · 共 ${tour.photos.length} 張</span>
+      card.innerHTML = `
+        <div class="tour-top">
+          <div class="tour-gallery">
+            <div class="tour-main-photo-wrap" title="點擊放大瀏覽相冊">
+              <img class="tour-main-photo" src="${tour.photos[0]}" alt="${tour.title} 活動照片" loading="lazy" />
+              <span class="photo-zoom-hint">點擊放大 · 共 ${tour.photos.length} 張</span>
+            </div>
+            <div class="tour-thumbs">${thumbsHtml}</div>
           </div>
-          <div class="tour-thumbs">${thumbsHtml}</div>
-        </div>
-        <div class="tour-body">
-          <div class="meta-row">
-            <span class="badge badge-crimson">${tour.tag}</span>
-            <span class="badge badge-gold">${tour.academicYear}</span>
-            <span class="badge badge-date">${tour.date}</span>
+          <div class="tour-body">
+            <div class="meta-row">
+              <span class="badge badge-crimson">${tour.tag}</span>
+              <span class="badge badge-gold">${tour.academicYear}</span>
+              <span class="badge badge-date">${tour.date}</span>
+            </div>
+            <h3 class="tour-title">${tour.title}</h3>
+            <div class="tour-location">${tour.location}</div>
+            <h4 class="block-heading">活動介紹</h4>
+            <p class="tour-intro">${tour.intro}</p>
           </div>
-          <h3 class="tour-title">${tour.title}</h3>
-          <div class="tour-location">${tour.location}</div>
-          <h4 class="block-heading">活動介紹</h4>
-          <p class="tour-intro">${tour.intro}</p>
         </div>
-      </div>
-      <div class="tour-reflections">
-        <div class="reflections-header">
-          <h4 class="block-heading" style="margin:0;">學生反思與感想</h4>
-          <span class="reflections-sub">節錄自參與同學真實考察報告及感言</span>
+        <div class="tour-reflections">
+          <div class="reflections-header">
+            <h4 class="block-heading" style="margin:0;">學生反思與感想</h4>
+            <span class="reflections-sub">節錄自參與同學真實考察報告及感言</span>
+          </div>
+          <div class="reflections-grid">${reflectionsHtml}</div>
         </div>
-        <div class="reflections-grid">${reflectionsHtml}</div>
-      </div>
-    `;
+      `;
 
-    // Wire up thumbnail switching and lightbox
-    const mainWrap = card.querySelector(".tour-main-photo-wrap");
-    const mainImg = card.querySelector(".tour-main-photo");
-    const thumbBtns = card.querySelectorAll(".thumb-btn");
+      const mainWrap = card.querySelector(".tour-main-photo-wrap");
+      const mainImg = card.querySelector(".tour-main-photo");
+      const thumbBtns = card.querySelectorAll(".thumb-btn");
 
-    thumbBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentIdx = Number(btn.dataset.idx);
-        mainImg.src = tour.photos[currentIdx];
-        thumbBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+      thumbBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentIdx = Number(btn.dataset.idx);
+          mainImg.src = tour.photos[currentIdx];
+          thumbBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
       });
-    });
 
-    mainWrap.addEventListener("click", () => {
-      openLightbox(tour.photos, currentIdx, `${tour.title}（${tour.date}）`);
-    });
+      mainWrap.addEventListener("click", () => {
+        openLightbox(tour.photos, currentIdx, `${tour.title}（${tour.date}）`);
+      });
 
-    toursContainer.appendChild(card);
-  });
+      toursContainer.appendChild(card);
+    });
+  }
 
   // --- Render Part 2: School Activities, Workshops, Visits & Talks ---
   const filterContainer = document.getElementById("filter-pills");
@@ -161,16 +228,19 @@
   const activitiesGrid = document.getElementById("activities-grid");
 
   const categories = ["全部", ...Array.from(new Set(data.activities.map((a) => a.category)))];
-  let activeCategory = "全部";
-  let searchQuery = "";
 
   function renderFilterPills() {
+    const yearScoped = data.activities.filter(
+      (a) => activeYear === "全部年度" || a.academicYear === activeYear
+    );
+    document.getElementById("nav-activities-count").textContent = `(${yearScoped.length})`;
+
     filterContainer.innerHTML = "";
     categories.forEach((cat) => {
       const count =
         cat === "全部"
-          ? data.activities.length
-          : data.activities.filter((a) => a.category === cat).length;
+          ? yearScoped.length
+          : yearScoped.filter((a) => a.category === cat).length;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `filter-pill ${cat === activeCategory ? "active" : ""}`;
@@ -186,21 +256,25 @@
 
   function renderActivities() {
     const q = searchQuery.trim().toLowerCase();
-    const filtered = data.activities.filter((act) => {
-      const matchCat = activeCategory === "全部" || act.category === activeCategory;
-      const matchQuery =
-        !q ||
-        act.title.toLowerCase().includes(q) ||
-        act.intro.toLowerCase().includes(q) ||
-        act.date.toLowerCase().includes(q) ||
-        act.category.toLowerCase().includes(q);
-      return matchCat && matchQuery;
-    });
+    const filtered = sortByDate(
+      data.activities.filter((act) => {
+        const matchYear = activeYear === "全部年度" || act.academicYear === activeYear;
+        const matchCat = activeCategory === "全部" || act.category === activeCategory;
+        const matchQuery =
+          !q ||
+          act.title.toLowerCase().includes(q) ||
+          act.intro.toLowerCase().includes(q) ||
+          act.date.toLowerCase().includes(q) ||
+          act.academicYear.toLowerCase().includes(q) ||
+          act.category.toLowerCase().includes(q);
+        return matchYear && matchCat && matchQuery;
+      })
+    );
 
     activitiesGrid.innerHTML = "";
 
     if (!filtered.length) {
-      activitiesGrid.innerHTML = `<div class="empty-state">暫無符合「${searchQuery}」的活動記錄，請嘗試其他關鍵字或篩選分類。</div>`;
+      activitiesGrid.innerHTML = `<div class="empty-state">暫無符合條件的活動記錄，請嘗試切換學年度、分類或關鍵字。</div>`;
       return;
     }
 
@@ -229,6 +303,7 @@
         <div class="activity-body">
           <div class="meta-row">
             <span class="badge badge-crimson">${act.category}</span>
+            <span class="badge badge-gold">${act.academicYear}</span>
             <span class="badge badge-date">${act.date}</span>
           </div>
           <h3 class="activity-title">${act.title}</h3>
@@ -254,11 +329,17 @@
     });
   }
 
+  function renderAll() {
+    renderYearBar();
+    renderTours();
+    renderFilterPills();
+    renderActivities();
+  }
+
   searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value;
     renderActivities();
   });
 
-  renderFilterPills();
-  renderActivities();
+  renderAll();
 })();
