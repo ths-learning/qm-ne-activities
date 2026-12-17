@@ -107,7 +107,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `year-pill ${yr === activeYear ? "active" : ""}`;
-      btn.textContent = `${yr} (${count})`;
+      btn.innerHTML = `<span>${yr}</span><span class="year-pill-count">${count}</span>`;
       btn.addEventListener("click", () => {
         activeYear = yr;
         renderAll();
@@ -116,7 +116,7 @@
     });
 
     sortToggleLabel.textContent =
-      sortOrder === "desc" ? "排序：由新至舊 ↓" : "排序：由舊至新 ↑";
+      sortOrder === "desc" ? "由新至舊 ↓" : "由舊至新 ↑";
   }
 
   sortToggleBtn.addEventListener("click", () => {

@@ -164,9 +164,9 @@ button {
   opacity: 0.8;
 }
 
-/* Academic Year Filter & Sort Bar inside Sticky Header */
+/* Academic Year Filter & Sort Bar inside Sticky Header (Editorial Underline Tabs) */
 .year-bar {
-  background: rgba(243, 237, 227, 0.88);
+  background: transparent;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -174,80 +174,123 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  flex-wrap: wrap;
+  gap: 16px;
+  min-height: 42px;
 }
 
 .year-bar-left {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
 }
 
 .year-bar-label {
+  font-family: var(--font-serif);
   font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--ink-secondary);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .year-pills {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.year-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .year-pill {
-  border: 1px solid var(--border-light);
-  background: #ffffff;
+  position: relative;
+  border: none;
+  background: transparent;
   color: var(--ink-secondary);
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
+  padding: 10px 12px;
+  font-size: 0.85rem;
   font-weight: 500;
-  transition: all 0.18s ease;
+  letter-spacing: 0.02em;
+  transition: color 0.18s ease;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.year-pill::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  background: var(--crimson);
+  border-radius: 2px 2px 0 0;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
 }
 
 .year-pill:hover {
-  border-color: var(--crimson);
   color: var(--crimson);
 }
 
 .year-pill.active {
-  background: var(--crimson);
-  border-color: var(--crimson);
-  color: #ffffff;
-  box-shadow: 0 2px 8px rgba(143, 29, 33, 0.22);
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+.year-pill.active::after {
+  transform: scaleX(1);
+}
+
+.year-pill-count {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.year-pill.active .year-pill-count {
+  color: var(--crimson);
+  opacity: 0.8;
+}
+
+.year-bar-right {
+  flex-shrink: 0;
 }
 
 .sort-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  border: 1px solid var(--gold);
-  background: var(--gold-soft);
-  color: #7a5514;
-  padding: 4px 13px;
+  gap: 5px;
+  border: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink-secondary);
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   transition: all 0.18s ease;
   white-space: nowrap;
 }
 
 .sort-toggle-btn:hover {
-  background: #efe2c6;
-  border-color: #9e7322;
+  border-color: var(--crimson);
+  color: var(--crimson);
+  background: #ffffff;
 }
 
-/* Offset anchor targets for taller sticky header */
+/* Offset anchor targets for sticky header */
 section[id] {
-  scroll-margin-top: 124px;
+  scroll-margin-top: 118px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1064,6 +1107,13 @@ section[id] {
 @media (max-width: 640px) {
   .container {
     padding: 0 16px;
+  }
+  .year-bar-label {
+    display: none;
+  }
+  .year-pill {
+    padding: 9px 10px;
+    font-size: 0.82rem;
   }
   .hero {
     padding: 44px 0 40px;
