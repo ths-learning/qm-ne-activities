@@ -67,9 +67,48 @@ window.NE_ACTIVITIES_DATA = {
       ]
     },
     {
+      id: "tour-gba-career-2026",
+      sortDate: "2026-07-09",
+      date: "2026年7月9日–11日",
+      academicYear: "2025–2026年度",
+      tag: "職涯探索及創科",
+      title: "大灣區職涯探索之旅",
+      location: "廣東深圳、廣州 · 高中同學",
+      intro:
+        "本校師生於試後展開為期三日兩夜的大灣區職涯探索之旅，由現代化的深圳蛇口郵輪碼頭出發，深入廣州與深圳兩大創科及文化樞紐。同學先後參觀廣汽科技館了解新能源汽車與智能駕駛突破、走進百度廣州算力中心認識人工智能運算基建，並於大疆無人機未來科創營地近距離體驗無人機應用；行程同時走訪西關永慶坊及羊城晚報印務中心博物館，感受傳統嶺南文化與現代傳媒科技如何交融轉型，啟發同學多元職涯規劃與大灣區發展視野。",
+      photos: [
+        "images/tour-gba-career-2026/01.jpg",
+        "images/tour-gba-career-2026/02.jpg",
+        "images/tour-gba-career-2026/03.jpg",
+        "images/tour-gba-career-2026/04.jpg",
+        "images/tour-gba-career-2026/05.jpg",
+        "images/tour-gba-career-2026/06.jpg"
+      ],
+      reflections: [
+        {
+          student: "5P 伍思聰",
+          topic: "見證灣區創科飛躍，拓寬未來職涯視野",
+          excerpt:
+            "從深圳蛇口郵輪碼頭出發，在廣汽科技館看到新能源汽車與智能駕駛突破、在百度廣州算力中心感受人工智能背後的強大基建，並於大疆無人機未來科創營地接觸飛行應用，徹底拓寬了我對未來職業的想像。大灣區創科生態蓬勃多元，讓我明白必須保持對新科技的敏銳度與終身學習態度，積極裝備跨學科知識。"
+        },
+        {
+          student: "5P 王嘉樂",
+          topic: "傳統與創新交融，啟發多元發展思維",
+          excerpt:
+            "在西關永慶坊見證嶺南騎樓透過「微改造」吸引青年創業，並在羊城晚報印務中心博物館體會傳媒由鉛字排版到現代數碼印刷的蛻變。對照百度算力中心與大疆無人機基地，我領悟到真正的創新是在傳統根基上融入現代技術，懂得結合「科技賦能」與「文化價值」的人才最具競爭力。"
+        },
+        {
+          student: "4P 鄧俊一",
+          topic: "打破地域界限，確立灣區青年的定位與擔當",
+          excerpt:
+            "短短三天穿梭於廣汽科技館、百度算力中心、永慶坊及羊城晚報博物館，讓我真實感受到「大灣區一小時生活圈」的便捷與協同活力。香港青年擁有國際視野與兩文三語優勢，若能主動走出舒適圈認識內地產業趨勢，定能發揮所長、互補不足，將個人志向融入時代脈動。"
+        }
+      ]
+    },
+    {
       id: "tour-xiamen-2026",
       sortDate: "2026-03-30",
-      date: "2026年3月30日",
+      date: "2026年3月30日–4月1日",
       academicYear: "2025–2026年度",
       tag: "姊妹學校交流",
       title: "廈門姊妹學校交流團（2026）",
@@ -108,7 +147,7 @@ window.NE_ACTIVITIES_DATA = {
     {
       id: "tour-chengdu-2026",
       sortDate: "2026-03-28",
-      date: "2026年3月28日",
+      date: "2026年3月28日–4月2日",
       academicYear: "2025–2026年度",
       tag: "語言及文化研習",
       title: "成都普通話研習及中華文化探索之旅",
@@ -147,7 +186,7 @@ window.NE_ACTIVITIES_DATA = {
     {
       id: "tour-guangzhou-2025",
       sortDate: "2025-11-06",
-      date: "2025年11月6日",
+      date: "2025年11月6日–7日",
       academicYear: "2025–2026年度",
       tag: "公民科內地考察",
       title: "中五級廣州歷史文化保育內地考察團",
@@ -186,7 +225,7 @@ window.NE_ACTIVITIES_DATA = {
     {
       id: "tour-xiamen-2025",
       sortDate: "2025-06-28",
-      date: "2025年6月28日",
+      date: "2025年6月28日–30日",
       academicYear: "2024–2025年度",
       tag: "姊妹學校交流",
       title: "廈門姊妹學校交流團（2025）",
@@ -225,7 +264,7 @@ window.NE_ACTIVITIES_DATA = {
     {
       id: "tour-suhang-2025",
       sortDate: "2025-04-22",
-      date: "2025年4月22日",
+      date: "2025年4月22日–26日",
       academicYear: "2024–2025年度",
       tag: "江南文化考察",
       title: "蘇杭歷史文化交流團",
@@ -264,7 +303,7 @@ window.NE_ACTIVITIES_DATA = {
     {
       id: "tour-zhuhai-2024",
       sortDate: "2024-11-02",
-      date: "2024年11月2日",
+      date: "2024年11月2日–3日",
       academicYear: "2024–2025年度",
       tag: "公民科內地考察",
       title: "中五級公民科珠海考察團",
@@ -303,7 +342,7 @@ window.NE_ACTIVITIES_DATA = {
     {
       id: "tour-xiamen-2024",
       sortDate: "2024-06-27",
-      date: "2024年6月27日",
+      date: "2024年6月27日–29日",
       academicYear: "2023–2024年度",
       tag: "職涯探索及姊妹學校",
       title: "廈門職涯探索及姊妹學校交流團（2024）",
@@ -342,7 +381,7 @@ window.NE_ACTIVITIES_DATA = {
     {
       id: "tour-xian-2024",
       sortDate: "2024-04-02",
-      date: "2024年4月2日",
+      date: "2024年4月2日–6日",
       academicYear: "2023–2024年度",
       tag: "中史及國情探知",
       title: "西安中史及國情探知考察團",
@@ -381,7 +420,7 @@ window.NE_ACTIVITIES_DATA = {
     {
       id: "tour-csd-jan-2024",
       sortDate: "2024-01-25",
-      date: "2024年1月25日",
+      date: "2024年1月25日–26日",
       academicYear: "2023–2024年度",
       tag: "公民科內地考察",
       title: "中五級南沙及前海經濟發展與文化保育內地考察團",
